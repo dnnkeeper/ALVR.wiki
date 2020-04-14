@@ -1,67 +1,55 @@
-# Overview
+# Инструкция
 
-This ALVR project fork contains controllers velocity fix that allows you to throw and pull objects preserving inertial states (HL:A gravity gloves working).
+Игры в VR  общаются с виар гарнитурой не напрямую, а через SteamVR - прослойку для настройки управления с различных виар контроллеров. Поэтому нужно установить Steam и SteamVR, даже если вы запускаете пиратку.
 
-It also allows you to play VR games without connecting GearVR or other HMD. 
+Затем для симуляции очков и контроллеров нам нужны две программы. **[ALVR NoVR mod](https://github.com/dnnkeeper/ALVR/releases)** и **[FreePIE](https://andersmalmgren.github.io/FreePIE/)**. 
 
-Play with mouse and keyboard using FreePIE sample script for keys mapping.
+ALVR это классная программа от японского разработчика Polygraphene которая позволяет подключить очки GearVR и симулировать очки HTC Vive. Программа снабжена драйвером и через него получает картинку от игры, кодирует ее в видео, и передает в андроид приложение для GearVR. А обратно от андроида она принимает показания поворота головы и джойстика, таким образом превращая андроид-гарнитуру в ПК-гарнитуру. 
 
-Here is some footage of my progress: https://www.youtube.com/watch?v=eZQM9S3rq9g&list=PLpYyMxy6h5E1sOGcIpHvQNxupvEKmqSsk
+Моя модификация ALVR NoVR заключается в том, что ALVR теперь может симулировать HTC Vive даже без подключения к GearVR, поэтому загружайте **ALVR NoVR mod** чтобы запустить игры для VR без VR гарнитуры.
 
-# How To Setup
+Загружайте мою модификацию ALVR_NoVR
+здесь: https://github.com/dnnkeeper/ALVR/releases и распаковывайте в удобную папку.
+ 
+FreePie же это программа для симуляции управления с джойстиков. Она позволяет написать скрипт на языке Python чтобы превратить нажатия кнопок или или движение мыши в нажатия и движения джойстиков. Я написал два скрипта управления чтобы полноценно играть в HL:A на GearVR и на клавиатуре с мышью.
 
-Download **ALVR_NoVR_mod**: https://github.com/dnnkeeper/ALVR/releases
+Загружайте ее здесь: https://andersmalmgren.github.io/FreePIE/
 
-Download **FreePIE** and follow integration guide (copy **FreePIE.dll** from ALVR folder to **Plugins** folder of FreePIE): https://github.com/polygraphene/ALVR/wiki/FreePIE-Integration
+Чтобы скрипт из FreePIE мог отправить нужные данные необходимо установить в него плагин ALVR. Из папки ALVR переложить файл **ALVRFreePIE.dll** в папку "C:\Program Files (x86)\FreePIE\plugins" Убедитесь что Windows не заблокировала этот плагин как небезопасный (пкм-свойства-разблокировать). После этого можно запускать **FreePIE - File - Open** и открыть скрипт из папки ALVR\freepie-samples\**HalfLifeAlyx_Mouse_Keyboard.py** а затем **Script - Run (F5)**
 
-## How To Play with mouse and keyboard
+Теперь можно запустить ALVR, поставить отметку в графе **Fake VR Headset** и нажать **Start Server**. Это вызовет запуск SteamVR с нужным драйвером. В окне SteamVR должно появиться изображение подключенных очков и контроллеров. Если контроллеры не появились - убедитесь что запустили скрипт управления во FreePIE с установленным плагином.
 
-Run ALVR.exe and enable **Fake VR Headset**, then press **Start Server**.
+Теперь вы можете настроить SteamVR чтобы в игре _не оказаться в полу_ - **укажите рост порядка 170см**. Также рекомендую повысить разрешение Resolution Per Eye так как мы будем видеть игру с одного глаза.
 
-SteamVR should start after that with fake HMD and controllers enabled. Now you can run HL:A or any other game that requires SteamVR hmd, but make sure you run FreePIE controller script prior to that.
+Видео того, как это работает: https://www.youtube.com/watch?v=o2y1eGvE4Do&t=6s
 
-Also make sure you set up your room in SteamVR. Set up the default height to ~170cm.
+## Управление с клавиатуры и мыши
 
-### Mouse and Keyboard script
+* WASD это трекпад левого контроллера, так что включите Continious movement в HL:A чтобы двигаться как в обычной игре
+* Колесико мыши изменяет длину руки
+* Боковые кнопки мыши это нажатия на трекпад правого контроллера в положениях 0:1 и 0:-1 (смена оружия и телепорт)
+* Правая кнопка мыши поворачивает руки так, чтобы они дотянулись до рюкзака
+* E это тригер левой руки который позволяет схватить патроны из-за спины при нажатой правой кнопке мыши, или схватить предмет
+* Левая кнопка мыши это тригер правой руки - для выстрела и захвата предметов
+* Средняя кнопка мыши это Меню. Используется игрой для того чтобы дослать патрон после перезарядки
+* R это сжатие правого контроллера. Используется игрой для выброса магазина пистолета
+* Left Ctrl для приседания
+* C переключатель положения левой руки
+* F and G смещают левую руку вперед-назад чтобы использовать карманы
+* V переключает положение левой руки сверху и снизу для удобной перезарядки дробовика
+* Удержание кнопки Left Alt замораживает положение левой руки. Удобно при прохождении эпизода с дробовиком
+* P вызывает меню игры
 
-Run **FreePIE**. **File - Open** script from ALVR/freepie-samples/**HalfLifeAlyx_Mouse_Keyboard**.py to emulate VR controllers with keyboard and mouse. **Script - Run Script (F5)**
+## Игра с GearVR
 
-Two VR controllers should appear in SteamVR if ALVR server was started.
+Можно также играть с GearVR если отключить Fake VR Headset при запуске сервера. Подключение происходит как в обычном ALVR. Установите приложение по оригинальной инструкции и подключитесь. 
 
-* WASD is mapped to the left controller trackpad position so you can enable Continious movement in HL:A to move habitually
-* Mouse wheel extends your arm
-* Mouse buttons 3 and 4 clicks right controller trackpad at 0:1 and 0:-1 positions (weapon change and teleport)
-* Right mouse button rotates arms to reach the backpack inventory
-* E is the left hand 'trigger' button so you can grab your ammo from backpack when right mouse button is held or other items if not
-* Left mouse button is the right hand 'trigger'
-* Middle mouse button is the 'Menu' button used to pull the slider of your weapon after reloading
-* R is the 'Grip' button to drop the clip from your pistol
-* Left Ctrl is the crouch button lowering your height
-* C is the left hand toggle alowing you to move left hand closer to the right
-* F and G to move left hand forward and backward to reach the pockets
-* V is the left hand toggle alowing you to move left hand up or down to be able to reach shotgun barrel
-* Hold Left Alt to freeze your left hand position. Useful in shotgun puzzle episode
-* P is for the Menu
+Переключите управление в SteamVR на режим одного контроллера. Отключите в настройках вызов меню на центральный клик трекпада чтобы срабатывала перезарядка.
 
-## How To Play with GearVR
+Запустите **GearVRExtendedController.py** через FreePIE.
 
-You can also use Samsung GearVR headset with controller using extended controller script **GearVRExtendedController.py**
-
-Run ALVR.exe and disable Fake VR Headset if it was enabled, then press **Start Server**.
-
-ALVR should work as original version, waiting for your GearVR client application to be discovered.
-
-Make sure you set up your room in SteamVR. Set up the default height to ~170cm.
-
-### GearVR controller script
-
-To be able to play HL:A using 3DOF GearVR controller you need to enable one-handed mode in SteamVR controllers settings. Also disable application menu on trackpad center action - it is redundant.
-
-Run **GearVRExtendedController.py** script using FreePIE
-This script allows you to extend your virtual arm and aim from your right eye to be able to shoot precisely
-
-* Rotate GearVR controller to move and rotate your arm
-* Swipe GearVR controller trackpad to extend and move your arm
-* Double-click trackpad 'Down' button to crouch
-* 'Back' button is mapped to controller 'Grip' for reloading weapon in HL:Alyx. Do not hold it too long - it will trigger system back action! 
-* Center trackpad button is 'Application Menu' that you can use after reloading your weapon
+* Поворот джойстика GearVR вращает руку и изменяет ее положение относительно взгляда
+* Свайп по трекпаду вверх удлиняет руку, вбок - смещает 
+* Двойной клик трекпада вниз позволяет приседать
+* Кнопка "Назад" это "Захват" для перезарядки оружия в HL:Alyx. Не зажимайте надолго, только клик, иначе сработает выход из приложения.
+* Центральное нажатие на трекпад это кнопка "Меню" которая используется после перезарядки. Отключите в настройках SteamVR меню на центральный клик чтобы срабатывало.
