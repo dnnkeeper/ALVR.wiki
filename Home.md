@@ -29,6 +29,8 @@ Run **FreePIE**. **File - Open** script from ALVR/freepie-samples/**HalfLifeAlyx
 Two VR controllers should appear in SteamVR if ALVR server was started.
 
 * WASD is mapped to the left controller trackpad position so you can enable Continious movement in HL:A to move habitually
+* Mouse wheel extends your arm
+* Mouse buttons 3 and 4 clicks right controller trackpad at 0:1 and 0:-1 positions (weapon change and teleport)
 * Right mouse button rotates arms to reach the backpack inventory
 * E is the left hand 'trigger' button so you can grab your ammo from backpack when right mouse button is held or other items if not
 * Left mouse button is the right hand 'trigger'
