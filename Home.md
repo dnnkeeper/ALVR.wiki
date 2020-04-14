@@ -24,7 +24,7 @@ Also make sure you set up your room in SteamVR. Set up the default height to ~17
 
 ### Mouse and Keyboard script
 
-Run **FreePIE**. **File - Open** script from ALVR/freepie-samples/**HalfLifeAlyx_Mouse_Keyboard**.py to emulate VR controllers with keyboard and mouse. **Script - Run Script (F5)**
+Run **FreePIE**. **File - Open** script from ALVR/freepie-samples/HalfLifeAlyx_Mouse_Keyboard.py to emulate VR controllers with keyboard and mouse. **Script - Run Script (F5)**
 
 Two VR controllers should appear in SteamVR if ALVR server was started.
 
